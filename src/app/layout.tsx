@@ -80,7 +80,7 @@ export const viewport: Viewport = {
 	initialScale: 1,
 	maximumScale: 5,
 	userScalable: true,
-	themeColor: "#0c0e0d",
+	themeColor: "#070807",
 	colorScheme: "dark",
 };
 

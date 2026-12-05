@@ -78,25 +78,25 @@
 
 :root {
 	color-scheme: dark;
-	--background: hsl(150 8% 5%);
-	--foreground: hsl(0 0% 95%);
-	--card: hsl(150 8% 6%);
-	--card-foreground: hsl(0 0% 95%);
-	--popover: hsl(150 8% 4%);
-	--popover-foreground: hsl(0 0% 95%);
-	--primary: hsl(96 57% 63%);
-	--primary-foreground: hsl(150 30% 12%);
-	--secondary: hsl(150 8% 7%);
-	--secondary-foreground: hsl(0 0% 95%);
-	--muted: hsl(150 8% 9%);
-	--muted-foreground: hsl(240 5% 64%);
-	--accent: hsl(95 63% 67%);
-	--accent-foreground: hsl(150 30% 12%);
+	--background: hsl(100 3% 3%);
+	--foreground: hsl(0 0% 98%);
+	--card: hsl(100 3% 5%);
+	--card-foreground: hsl(0 0% 98%);
+	--popover: hsl(100 3% 3%);
+	--popover-foreground: hsl(0 0% 98%);
+	--primary: hsl(98 98% 57%);
+	--primary-foreground: hsl(100 40% 5%);
+	--secondary: hsl(100 3% 8%);
+	--secondary-foreground: hsl(0 0% 98%);
+	--muted: hsl(100 3% 10%);
+	--muted-foreground: hsl(100 4% 64%);
+	--accent: hsl(97 96% 78%);
+	--accent-foreground: hsl(100 40% 5%);
 	--destructive: hsl(0 84% 60%);
 	--destructive-foreground: hsl(0 0% 100%);
-	--border: hsl(150 8% 12%);
-	--input: hsl(150 8% 12%);
-	--ring: hsl(96 57% 63%);
+	--border: hsl(100 4% 13%);
+	--input: hsl(100 4% 13%);
+	--ring: hsl(98 98% 57%);
 	--hover-darken-color: black;
 	--radius: 0.75rem;
 }
@@ -250,14 +250,14 @@
 }
 
 @utility gradient-text {
-	background: linear-gradient(to right, hsl(96, 57%, 58%), hsl(95, 63%, 67%));
+	background: linear-gradient(120deg, hsl(0, 0%, 100%) 0%, hsl(97, 96%, 78%) 48%, hsl(98, 98%, 57%) 100%);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;
 }
 
 @utility gradient-bg {
-	background: linear-gradient(135deg, hsl(96, 57%, 63%), hsl(95, 63%, 67%));
+	background: linear-gradient(135deg, hsl(98, 98%, 57%), hsl(97, 96%, 76%));
 }
 
 @utility on-hover {

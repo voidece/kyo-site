@@ -134,7 +134,7 @@ export default function Home() {
 							<h1 className="mx-auto max-w-4xl text-balance font-black text-[3.5rem] leading-[1.08] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
 								<span className="text-foreground">Keep the music going</span>
 								<br />
-								<span className="gradient-text font-medium italic">with Kyo</span>
+								<span className="gradient-text inline-block px-2 font-medium italic">with Kyo</span>
 							</h1>
 						</div>
 						<div>
