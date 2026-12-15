@@ -78,10 +78,7 @@ export function LavalinkNodeCard({ node }: { node: Node }) {
 							<div className="flex items-center gap-3">
 								<div
 									className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-										{
-											true: "animate-pulse bg-primary",
-											false: "bg-destructive",
-										}[String(node.connected)]
+										node.connected ? "animate-pulse bg-primary" : "bg-destructive"
 									}`}
 								/>
 								<CardTitle className="flex items-center gap-2 font-sans text-2xl tracking-tight">
@@ -91,10 +88,9 @@ export function LavalinkNodeCard({ node }: { node: Node }) {
 								<Badge
 									variant="outline"
 									className={
-										{
-											true: "border-primary/30 bg-primary/10 text-primary",
-											false: "border-destructive/30 bg-destructive/10 text-destructive",
-										}[String(node.connected)]
+										node.connected
+											? "border-primary/30 bg-primary/10 text-primary"
+											: "border-destructive/30 bg-destructive/10 text-destructive"
 									}
 								>
 									{node.connected ? "Connected" : "Disconnected"}
