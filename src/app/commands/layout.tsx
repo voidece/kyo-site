@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-const url = "https://kyobot.voidev.in/commands";
+const url = "https://kyobot.bond/commands";
 
 export const metadata: Metadata = {
 	title: "Commands",

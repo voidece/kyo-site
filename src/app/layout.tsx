@@ -8,7 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const BASE_URL = "https://kyobot.voidev.in";
+const BASE_URL = "https://kyobot.bond";
 
 const michroma = Michroma({
 	weight: "400",

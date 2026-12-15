@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://kyobot.voidev.in";
+const BASE_URL = "https://kyobot.bond";
 
 const LAST_MODIFIED = {
 	HOME: new Date("2026-09-25"),

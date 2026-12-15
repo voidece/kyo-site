@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-const url = "https://kyobot.voidev.in/privacy";
+const url = "https://kyobot.bond/privacy";
 
 export const metadata: Metadata = {
 	title: "Privacy Policy",
