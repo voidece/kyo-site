@@ -4,56 +4,41 @@ import Link from "next/link";
 
 export async function Footer() {
 	"use cache";
-	cacheLife("max");
+	cacheLife("days");
+
 	return (
-		<footer className="border-border border-t bg-background">
-			<div className="w-full px-4">
-				<div className="mx-auto max-w-7xl py-12">
-					<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
-						<div className="col-span-1 sm:col-span-2 md:col-span-1">
-							<div className="mb-4 flex items-center gap-2">
-								<Image src="/logo.jpg" alt="Kyo" width={28} height={28} className="rounded-full" />
-								<span className="font-bold text-foreground text-lg">Kyo</span>
-							</div>
-							<p className="text-muted-foreground text-sm">
-								The ultimate Discord music experience. High quality, fast, and reliable.
-							</p>
-						</div>
+		<footer className="border-border/80 border-t bg-background">
+			<div className="mx-auto max-w-5xl px-6 pt-14 pb-10">
+				<div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+					<div className="md:col-span-4">
+						<Link href="/" className="inline-flex items-center gap-2.5" aria-label="Kyo home">
+							<Image
+								src="/logo.jpg"
+								alt="Kyo"
+								width={32}
+								height={32}
+								className="size-8 rounded-full object-cover ring-1 ring-foreground/10"
+							/>
+							<span className="font-bold text-base text-foreground tracking-tight">Kyo</span>
+						</Link>
+						<p className="mt-4 max-w-60 text-muted-foreground text-sm leading-relaxed">
+							The ultimate Discord music experience. High quality, fast, and reliable.
+						</p>
+					</div>
+
+					<div className="grid grid-cols-2 gap-x-8 gap-y-10 md:col-span-6 md:col-start-7">
 						<div>
-							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
-								Legal
+							<h2 className="font-semibold text-muted-foreground/75 text-xs uppercase tracking-[0.12em]">
+								Connect
 							</h2>
-							<ul className="space-y-2">
-								<li>
-									<Link
-										href="/privacy"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-									>
-										Privacy Policy
-									</Link>
-								</li>
-								<li>
-									<Link
-										href="/terms"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-									>
-										Terms of Service
-									</Link>
-								</li>
-							</ul>
-						</div>
-						<div>
-							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
-								Links
-							</h2>
-							<ul className="space-y-2">
+							<ul className="mt-3 space-y-1">
 								<li>
 									<Link
 										href="/discord"
 										prefetch={false}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+										className="inline-flex py-1.5 text-foreground/85 text-sm transition-colors duration-200 hover:text-primary active:text-primary"
 									>
 										Discord
 									</Link>
@@ -64,40 +49,42 @@ export async function Footer() {
 										prefetch={false}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+										className="inline-flex py-1.5 text-foreground/85 text-sm transition-colors duration-200 hover:text-primary active:text-primary"
 									>
 										Top.gg
 									</Link>
 								</li>
 							</ul>
 						</div>
+
 						<div>
-							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
-								Pages
+							<h2 className="font-semibold text-muted-foreground/75 text-xs uppercase tracking-[0.12em]">
+								Legal
 							</h2>
-							<ul className="space-y-2">
+							<ul className="mt-3 space-y-1">
 								<li>
 									<Link
-										href="/commands"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+										href="/privacy"
+										className="inline-flex py-1.5 text-foreground/85 text-sm transition-colors duration-200 hover:text-primary active:text-primary"
 									>
-										Commands
+										Privacy Policy
 									</Link>
 								</li>
 								<li>
 									<Link
-										href="/status"
-										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+										href="/terms"
+										className="inline-flex py-1.5 text-foreground/85 text-sm transition-colors duration-200 hover:text-primary active:text-primary"
 									>
-										Status
+										Terms of Service
 									</Link>
 								</li>
 							</ul>
 						</div>
 					</div>
-					<div className="mt-10 border-border border-t pt-6 text-center text-muted-foreground text-sm">
-						&copy; {new Date().getFullYear()} Kyo. All rights reserved.
-					</div>
+				</div>
+
+				<div className="mt-14 flex flex-col items-start justify-between gap-2 border-border/80 border-t pt-6 text-muted-foreground text-xs sm:flex-row sm:items-center">
+					<p>Copyright &copy; {new Date().getFullYear()} Kyo. All rights reserved.</p>
 				</div>
 			</div>
 		</footer>

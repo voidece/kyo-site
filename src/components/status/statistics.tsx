@@ -1,175 +1,161 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useState } from "react";
-import {
-	LuChevronDown,
-	LuClock,
-	LuCpu,
-	LuHardDrive,
-	LuHeadphones,
-	LuMusic,
-	LuRadio,
-	LuServer,
-	LuTimer,
-	LuUsers,
-	LuZap,
-} from "react-icons/lu";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
 import { clampPercent, formatBytes, ratioPercent } from "@/lib/format";
 import type { Node, Status } from "@/types";
 
 export function BotStatistics({ status }: { status: Status }) {
-	const stats = [
-		{ icon: LuClock, label: "Uptime", value: status.bot.uptime },
-		{ icon: LuRadio, label: "Latency", value: `${status.bot.ping}ms` },
-		{ icon: LuUsers, label: "Total Players", value: status.lavalink.players.total },
-		{ icon: LuHeadphones, label: "Active Players", value: status.lavalink.players.active },
+	const groups = [
+		{
+			title: "Bot Health",
+			items: [
+				{ label: "Uptime", value: status.bot.uptime },
+				{ label: "Latency", value: status.bot.ping > 0 ? `${status.bot.ping} ms` : "—" },
+			],
+		},
+		{
+			title: "Voice Load",
+			items: [
+				{ label: "Active", value: String(status.lavalink.players.active) },
+				{ label: "Players", value: String(status.lavalink.players.total) },
+			],
+		},
 	];
 
 	return (
-		<Card className="mb-6 border-border bg-card/40 backdrop-blur-sm">
-			<CardHeader>
-				<CardTitle className="flex items-center gap-2 font-sans text-2xl tracking-tight">
-					<LuZap className="h-5 w-5 text-primary" />
-					{status.bot.name}
-				</CardTitle>
-				<CardDescription>Core bot performance metrics</CardDescription>
-			</CardHeader>
-			<Separator />
-			<CardContent>
-				<div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-					{stats.map(({ icon: Icon, label, value }) => (
-						<div key={label} className="rounded-lg border border-border bg-background/50 p-4">
-							<div className="flex items-center gap-2 text-muted-foreground text-sm">
-								<Icon className="h-4 w-4" />
-								{label}
+		<div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+			{groups.map((group) => (
+				<div
+					key={group.title}
+					className="hover-lift border border-border bg-card px-4 py-3 hover:border-primary/35"
+				>
+					<span className="block text-[10px] text-muted-foreground/70 uppercase tracking-[0.16em]">
+						{group.title}
+					</span>
+					<div className="mt-2.5 grid grid-cols-2 gap-4">
+						{group.items.map((item, idx) => (
+							<div key={item.label} className={idx > 0 ? "border-border border-l pl-4" : ""}>
+								<span className="block text-[11px] text-muted-foreground">{item.label}</span>
+								<p className="mt-0.5 font-semibold text-base text-foreground tabular-nums">
+									{item.value}
+								</p>
 							</div>
-							<p className="mt-2 font-bold text-2xl">{value}</p>
-						</div>
-					))}
+						))}
+					</div>
 				</div>
-			</CardContent>
-		</Card>
+			))}
+		</div>
 	);
 }
 
-export function LavalinkNodeCard({ node }: { node: Node }) {
-	const [expanded, setExpanded] = useState(false);
+export function LavalinkNodeInspector({ nodes, lastSync }: { nodes: Node[]; lastSync: ReactNode }) {
+	const [selectedName, setSelectedName] = useState<string>(nodes[0]?.name ?? "");
 
-	const cpuUsage = clampPercent(node.cpu.load.lavalink);
-	const systemCpu = clampPercent(node.cpu.load.system);
-	const heapUsage = ratioPercent(node.memory.used, node.memory.allocated);
-	const realMemoryUsage = ratioPercent(node.memory.used, node.memory.reservable);
+	if (nodes.length === 0) {
+		return (
+			<div className="mt-6 border border-border bg-card p-5 text-muted-foreground text-xs">
+				No audio nodes reported.
+			</div>
+		);
+	}
+
+	const activeNode = nodes.find((n) => n.name === selectedName) ?? nodes[0];
+	const cpu = clampPercent(activeNode.cpu.load.lavalink);
+	const systemCpu = clampPercent(activeNode.cpu.load.system);
+	const ram = ratioPercent(activeNode.memory.used, activeNode.memory.reservable);
+	const heap = ratioPercent(activeNode.memory.used, activeNode.memory.allocated);
 
 	return (
-		<Card className="overflow-hidden border-border bg-card/40 backdrop-blur-sm">
-			<Collapsible
-				open={expanded}
-				onOpenChange={setExpanded}
-				className="flex flex-col gap-(--card-spacing)"
-			>
-				<CollapsibleTrigger className="w-full text-left focus:outline-none">
-					<CardHeader className="transition-colors duration-200 hover:bg-muted/20">
-						<div className="flex items-center justify-between">
-							<div className="flex items-center gap-3">
-								<div
-									className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-										node.connected ? "animate-pulse bg-primary" : "bg-destructive"
-									}`}
+		<div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-12">
+			<div className="space-y-2 md:col-span-4">
+				<p className="text-[11px] text-muted-foreground uppercase tracking-[0.16em]">Select Node</p>
+				{nodes.map((node) => {
+					const selected = node.name === activeNode.name;
+					return (
+						<button
+							key={node.name}
+							type="button"
+							aria-pressed={selected}
+							onClick={() => setSelectedName(node.name)}
+							className={`hover-lift flex w-full items-center justify-between border p-3.5 text-left ${
+								selected
+									? "border-primary/35 bg-primary/3 text-foreground"
+									: "border-border bg-card text-muted-foreground hover:border-primary/35 hover:text-foreground active:border-primary/35 active:text-foreground"
+							}`}
+						>
+							<div className="flex items-center gap-2.5">
+								<span
+									className={`size-2 shrink-0 ${node.connected ? "bg-primary" : "bg-destructive"}`}
 								/>
-								<CardTitle className="flex items-center gap-2 font-sans text-2xl tracking-tight">
-									<LuServer className="h-5 w-5 text-primary" />
-									{node.name}
-								</CardTitle>
-								<Badge
-									variant="outline"
-									className={
-										node.connected
-											? "border-primary/30 bg-primary/10 text-primary"
-											: "border-destructive/30 bg-destructive/10 text-destructive"
-									}
-								>
-									{node.connected ? "Connected" : "Disconnected"}
-								</Badge>
+								<span className="font-semibold text-xs">{node.name}</span>
 							</div>
-							<div
-								className={`transition-transform duration-300 ease-in-out ${expanded ? "rotate-180" : "rotate-0"}`}
-							>
-								<LuChevronDown className="h-5 w-5 text-muted-foreground" />
-							</div>
-						</div>
-						<div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4">
-							{[
-								{ icon: LuMusic, label: "Players", value: node.players },
-								{ icon: LuHeadphones, label: "Playing", value: node.playing },
-								{ icon: LuCpu, label: "CPU", value: `${cpuUsage.toFixed(1)}%` },
-								{ icon: LuHardDrive, label: "RAM", value: `${realMemoryUsage.toFixed(1)}%` },
-							].map(({ icon: Icon, label, value }) => (
-								<div key={label} className="flex items-center gap-1.5">
-									<Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-									<span className="text-muted-foreground text-xs">{label}:</span>
-									<span className="font-semibold text-foreground text-xs">{value}</span>
-								</div>
-							))}
-						</div>
-					</CardHeader>
-				</CollapsibleTrigger>
+							<span className="text-[11px] tabular-nums">
+								{node.playing}/{node.players}
+							</span>
+						</button>
+					);
+				})}
+				<p className="pt-1 text-[11px] text-muted-foreground/70 tabular-nums">
+					Last sync: {lastSync}
+				</p>
+			</div>
 
-				<CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-					<Separator className="mb-(--card-spacing)" />
-					<CardContent className="space-y-6">
-						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-							{[
-								{ icon: LuMusic, label: "Total Players", value: node.players },
-								{ icon: LuHeadphones, label: "Playing Now", value: node.playing },
-								{ icon: LuTimer, label: "Node Uptime", value: node.uptime },
-							].map(({ icon: Icon, label, value }) => (
-								<div key={label} className="rounded-lg border border-border bg-background/50 p-4">
-									<div className="flex items-center gap-2 text-muted-foreground text-sm">
-										<Icon className="h-4 w-4" />
-										{label}
-									</div>
-									<p className="mt-2 font-bold text-2xl">{value}</p>
-								</div>
-							))}
-							<div className="space-y-2 rounded-lg border border-border bg-background/50 p-4">
-								<div>
-									<div className="mb-1 flex items-center justify-between">
-										<div className="flex items-center gap-1.5 text-muted-foreground text-xs">
-											<LuCpu className="h-3.5 w-3.5" /> CPU
-										</div>
-										<span className="font-medium text-xs">{cpuUsage.toFixed(1)}%</span>
-									</div>
-									<Progress value={cpuUsage} className="h-2" />
-									<div className="mt-1 flex justify-between text-[0.625rem] text-muted-foreground">
-										<span>Lavalink: {cpuUsage.toFixed(1)}%</span>
-										<span>Sys: {systemCpu.toFixed(1)}%</span>
-									</div>
-								</div>
-								<div>
-									<div className="mb-1 flex items-center justify-between">
-										<div className="flex items-center gap-1.5 text-muted-foreground text-xs">
-											<LuHardDrive className="h-3.5 w-3.5" /> Memory
-										</div>
-										<span className="font-medium text-xs">{realMemoryUsage.toFixed(1)}%</span>
-									</div>
-									<Progress value={realMemoryUsage} className="h-2" />
-									<div className="mt-1 flex justify-between text-[0.625rem] text-muted-foreground">
-										<span>
-											Used: {formatBytes(node.memory.used)} / {formatBytes(node.memory.reservable)}
-										</span>
-										<span>Heap: {heapUsage.toFixed(1)}%</span>
-									</div>
-								</div>
-							</div>
+			<div className="hover-lift border border-border bg-card p-5 hover:border-primary/35 md:col-span-8">
+				<div className="flex flex-wrap items-center justify-between gap-2 border-border border-b pb-4">
+					<div>
+						<h2 className="font-bold text-base text-foreground">{activeNode.name}</h2>
+						<p className="mt-0.5 text-muted-foreground text-xs tabular-nums">
+							Uptime: {activeNode.uptime} · {activeNode.cpu.cores} vCPU
+						</p>
+					</div>
+					<Badge
+						variant="outline"
+						className={`h-auto rounded-none px-2.5 py-1 text-[11px] uppercase ${
+							activeNode.connected
+								? "border-primary/25 bg-primary/5 text-primary/90"
+								: "border-destructive/30 bg-destructive/10 text-destructive"
+						}`}
+					>
+						{activeNode.connected ? "Connected" : "Disconnected"}
+					</Badge>
+				</div>
+
+				<div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+					<div>
+						<div className="flex justify-between text-xs">
+							<span className="text-muted-foreground">CPU · LAVALINK</span>
+							<span className="text-foreground tabular-nums">{cpu.toFixed(1)}%</span>
 						</div>
-					</CardContent>
-				</CollapsibleContent>
-			</Collapsible>
-		</Card>
+						<Progress
+							value={cpu}
+							className="mt-2"
+							indicatorClassName={cpu > 60 ? "bg-warning" : "bg-primary"}
+						/>
+						<p className="mt-1.5 text-[11px] text-muted-foreground tabular-nums">
+							System Load: {systemCpu.toFixed(1)}%
+						</p>
+					</div>
+
+					<div>
+						<div className="flex justify-between text-xs">
+							<span className="text-muted-foreground">RAM · RESERVABLE</span>
+							<span className="text-foreground tabular-nums">{ram.toFixed(1)}%</span>
+						</div>
+						<Progress
+							value={ram}
+							className="mt-2"
+							indicatorClassName={ram > 70 ? "bg-warning" : "bg-primary"}
+						/>
+						<p className="mt-1.5 text-[11px] text-muted-foreground tabular-nums">
+							{formatBytes(activeNode.memory.used)} / {formatBytes(activeNode.memory.reservable)}{" "}
+							(Heap {heap.toFixed(0)}%)
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
 	);
 }

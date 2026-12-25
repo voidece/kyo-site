@@ -1,19 +1,13 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { LuActivity, LuRefreshCw } from "react-icons/lu";
-import { BotStatistics, LavalinkNodeCard } from "@/components/status/statistics";
-import { StatusFallback } from "@/components/status/status-fallback";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LuRefreshCw } from "react-icons/lu";
+import { BotStatistics, LavalinkNodeInspector } from "@/components/status/statistics";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Status } from "@/types";
 
-async function fetchStatus(): Promise<Status> {
-	const res = await fetch("/api/status", { cache: "no-store" });
-	if (!res.ok) {
-		throw new Error("Failed to fetch status");
-	}
-	return (await res.json()) as Status;
-}
+const REFRESH_INTERVAL_MS = 30_000;
 
 function LastUpdated({ timestamp }: { timestamp: number }) {
 	if (timestamp <= 0) {
@@ -25,81 +19,154 @@ function LastUpdated({ timestamp }: { timestamp: number }) {
 			{new Date(timestamp).toLocaleTimeString([], {
 				hour: "2-digit",
 				minute: "2-digit",
+				second: "2-digit",
 			})}
 		</span>
 	);
 }
 
-export function StatusClient() {
-	const {
-		data: status,
-		isLoading: statusLoading,
-		error: statusError,
-		refetch,
-		isFetching,
-		dataUpdatedAt,
-	} = useQuery<Status>({
-		queryKey: ["status"],
-		queryFn: fetchStatus,
-		refetchInterval: 30000,
-	});
-
-	if (statusLoading) {
-		return <StatusFallback />;
+function getStatusDisplay(state: Status["status"]) {
+	if (state === "online") {
+		return {
+			label: "Operational",
+			badgeClass: "border-primary/25 bg-primary/5 text-primary/90",
+			dotClass: "bg-primary animate-pulse",
+		};
 	}
+	if (state === "degraded") {
+		return {
+			label: "Degraded",
+			badgeClass: "border-warning/30 bg-warning/10 text-warning",
+			dotClass: "bg-warning animate-pulse",
+		};
+	}
+	return {
+		label: "Offline",
+		badgeClass: "border-destructive/30 bg-destructive/10 text-destructive",
+		dotClass: "bg-destructive",
+	};
+}
 
-	if (statusError || !status) {
+export function StatusClient({
+	initialStatus,
+	initialUpdatedAt,
+}: {
+	initialStatus: Status | null;
+	initialUpdatedAt: number;
+}) {
+	const [status, setStatus] = useState<Status | null>(initialStatus);
+	const [hasError, setHasError] = useState(!initialStatus);
+	const [isFetching, setIsFetching] = useState(false);
+	const [updatedAt, setUpdatedAt] = useState(initialUpdatedAt);
+	const controllerRef = useRef<AbortController | null>(null);
+
+	const refetch = useCallback(async () => {
+		controllerRef.current?.abort();
+		const controller = new AbortController();
+		controllerRef.current = controller;
+
+		setIsFetching(true);
+		try {
+			const res = await fetch("/api/status", {
+				cache: "no-store",
+				signal: controller.signal,
+			});
+			if (!res.ok) {
+				throw new Error("Failed to fetch status");
+			}
+			const next = (await res.json()) as Status;
+			setStatus(next);
+			setHasError(false);
+			setUpdatedAt(Date.now());
+		} catch (error) {
+			if (error instanceof DOMException && error.name === "AbortError") {
+				return;
+			}
+			setHasError(true);
+		} finally {
+			if (controllerRef.current === controller) {
+				setIsFetching(false);
+			}
+		}
+	}, []);
+
+	useEffect(() => {
+		const id = window.setInterval(() => {
+			void refetch();
+		}, REFRESH_INTERVAL_MS);
+
+		return () => {
+			window.clearInterval(id);
+			controllerRef.current?.abort();
+		};
+	}, [refetch]);
+
+	if (hasError || !status) {
 		return (
-			<section className="py-24">
-				<div className="w-full px-4">
-					<div className="mx-auto max-w-7xl text-center">
-						<h1 className="font-bold text-4xl text-destructive">Error Loading Status</h1>
-						<p className="mt-4 text-muted-foreground">
-							Unable to fetch system status. Please try again later.
-						</p>
-					</div>
+			<div className="mt-6 border border-destructive/30 bg-card p-6 sm:p-8">
+				<div className="flex items-center gap-2.5">
+					<span className="inline-flex size-5 items-center justify-center border border-destructive/40 bg-destructive/10 font-semibold text-[10px] text-destructive">
+						!
+					</span>
+					<span className="text-destructive text-xs uppercase tracking-[0.2em]">
+						Telemetry Unavailable
+					</span>
 				</div>
-			</section>
+				<h2 className="mt-3 font-extrabold text-2xl text-foreground tracking-tight sm:text-3xl">
+					Unable to Load Status
+				</h2>
+				<p className="mt-2 max-w-md text-muted-foreground text-sm">
+					Could not reach the status endpoint right now. Please try syncing again in a moment.
+				</p>
+				<Button
+					type="button"
+					variant="ghost"
+					disabled={isFetching}
+					onClick={() => void refetch()}
+					className="hover-lift mt-5 h-9 rounded-none border border-border bg-background px-3.5 text-foreground text-xs hover:border-primary/35 hover:bg-background active:scale-98 active:border-primary/35"
+				>
+					<LuRefreshCw
+						aria-hidden="true"
+						className={`size-3.5 ${isFetching ? "animate-spin" : ""}`}
+					/>
+					<span>Retry</span>
+				</Button>
+			</div>
 		);
 	}
 
+	const display = getStatusDisplay(status.status);
+
 	return (
-		<section className="relative py-24">
-			<div className="glow-orb top-0 right-0 h-75 w-75 animate-pulse-glow bg-primary/8" />
-			<div className="w-full px-4">
-				<div className="relative z-10 mx-auto max-w-7xl">
-					<div className="mb-10 text-center">
-						<div className="mb-4 inline-flex items-center gap-2">
-							<LuActivity className="h-8 w-8 text-primary" />
-							<h1 className="font-bold text-4xl sm:text-5xl">
-								System <span className="gradient-text">Status</span>
-							</h1>
-						</div>
-						<p className="text-muted-foreground">Real-time monitoring of Kyo bot and services</p>
-						<div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3">
-							<p className="text-sm text-muted-foreground">
-								Last updated at <LastUpdated timestamp={dataUpdatedAt} />
-							</p>
-							<Button
-								variant="outline"
-								size="sm"
-								className="rounded-full"
-								disabled={isFetching}
-								onClick={() => refetch()}
-							>
-								<LuRefreshCw className={isFetching ? "animate-spin" : ""} />
-								Refresh Live
-							</Button>
-						</div>
-					</div>
-					<BotStatistics status={status} />
-					{status.lavalink.nodes.map((node) => (
-						<div key={node.name} className="mt-6">
-							<LavalinkNodeCard node={node} />
-						</div>
-					))}
-				</div>
+		<>
+			<div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+				<Badge
+					variant="outline"
+					className={`h-auto gap-2 rounded-none px-3 py-1.5 text-xs uppercase tracking-wider ${display.badgeClass}`}
+				>
+					<span className={`size-2 ${display.dotClass}`} />
+					<span>{display.label}</span>
+				</Badge>
+				<Button
+					type="button"
+					variant="ghost"
+					disabled={isFetching}
+					onClick={() => void refetch()}
+					className="hover-lift h-auto rounded-none border border-border bg-card px-3 py-1.5 text-foreground text-xs hover:border-primary/35 hover:bg-card active:scale-98 active:border-primary/35"
+				>
+					<LuRefreshCw
+						aria-hidden="true"
+						className={`size-3.5 ${isFetching ? "animate-spin" : ""}`}
+					/>
+					<span>Sync</span>
+				</Button>
 			</div>
-		</section>
+
+			<BotStatistics status={status} />
+			<LavalinkNodeInspector
+				nodes={status.lavalink.nodes}
+				lastSync={<LastUpdated timestamp={updatedAt} />}
+			/>
+		</>
 	);
 }

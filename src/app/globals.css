@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant hover {
 	@media (any-hover: hover) {
@@ -21,12 +20,6 @@
 		@slot;
 	}
 }
-@custom-variant data-active {
-	&:where([data-state="active"]),
-	&:where([data-active]:not([data-active="false"])) {
-		@slot;
-	}
-}
 @custom-variant data-horizontal {
 	&:where([data-orientation="horizontal"]) {
 		@slot;
@@ -39,7 +32,7 @@
 }
 
 @theme inline {
-	--font-sans: var(--font-sofia), var(--font-inter), sans-serif;
+	--font-sans: var(--font-sofia), sans-serif;
 	--font-heading: var(--font-sans);
 
 	--color-border: var(--border);
@@ -52,28 +45,21 @@
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
+	--color-warning: var(--warning);
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
 	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
 	--color-card: var(--card);
 	--color-card-foreground: var(--card-foreground);
 
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
-	--radius-sm: calc(var(--radius) - 4px);
 	--radius-xl: calc(var(--radius) * 1.4);
-	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
 
-	--animate-accordion-down: accordion-down 0.2s ease-out;
-	--animate-accordion-up: accordion-up 0.2s ease-out;
 	--animate-collapsible-down: collapsible-down 0.25s ease-out;
 	--animate-collapsible-up: collapsible-up 0.25s ease-out;
+	--animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
 }
 
 :root {
@@ -82,8 +68,6 @@
 	--foreground: hsl(0 0% 98%);
 	--card: hsl(100 3% 5%);
 	--card-foreground: hsl(0 0% 98%);
-	--popover: hsl(100 3% 3%);
-	--popover-foreground: hsl(0 0% 98%);
 	--primary: hsl(98 98% 57%);
 	--primary-foreground: hsl(100 40% 5%);
 	--secondary: hsl(100 3% 8%);
@@ -91,32 +75,12 @@
 	--muted: hsl(100 3% 10%);
 	--muted-foreground: hsl(100 4% 64%);
 	--accent: hsl(97 96% 78%);
-	--accent-foreground: hsl(100 40% 5%);
 	--destructive: hsl(0 84% 60%);
-	--destructive-foreground: hsl(0 0% 100%);
+	--warning: hsl(38 92% 50%);
 	--border: hsl(100 4% 13%);
 	--input: hsl(100 4% 13%);
 	--ring: hsl(98 98% 57%);
-	--hover-darken-color: black;
 	--radius: 0.75rem;
-}
-
-@keyframes accordion-down {
-	from {
-		height: 0;
-	}
-	to {
-		height: var(--radix-accordion-content-height);
-	}
-}
-
-@keyframes accordion-up {
-	from {
-		height: var(--radix-accordion-content-height);
-	}
-	to {
-		height: 0;
-	}
 }
 
 @keyframes collapsible-down {
@@ -137,15 +101,6 @@
 	}
 }
 
-@keyframes infinite-scroll {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
-}
-
 @keyframes pulse-glow {
 	0%,
 	100% {
@@ -156,48 +111,14 @@
 	}
 }
 
-@keyframes slide-up {
+@keyframes fade-up {
 	from {
-		transform: translateY(12px);
+		opacity: 0;
+		transform: translateY(16px);
 	}
 	to {
+		opacity: 1;
 		transform: translateY(0);
-	}
-}
-
-@utility animate-slide-up {
-	animation: slide-up 0.6s ease-out both;
-}
-
-@utility motion-collapse {
-	display: grid;
-	grid-template-rows: 0fr;
-	opacity: 0;
-	transition:
-		grid-template-rows 0.25s ease-out,
-		opacity 0.25s ease-out;
-}
-
-@utility motion-collapse-open {
-	grid-template-rows: 1fr;
-	opacity: 1;
-}
-
-@utility motion-collapse-content {
-	min-height: 0;
-	overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.animate-slide-up {
-		animation: none;
-		transform: none;
-	}
-
-	.motion-collapse,
-	.motion-collapse-open,
-	.motion-collapse-content {
-		transition: none;
 	}
 }
 
@@ -218,83 +139,61 @@
 	}
 
 	body {
-		@apply bg-background text-foreground font-sans;
+		@apply bg-background text-foreground;
 		font-size: 1.125rem;
 		font-weight: 500;
-		font-optical-sizing: auto;
 		letter-spacing: 0.01em;
 	}
-
-	::-webkit-scrollbar {
-		width: 6px;
-	}
-
-	::-webkit-scrollbar-track {
-		background: var(--background);
-	}
-
-	::-webkit-scrollbar-thumb {
-		background: var(--border);
-		border-radius: 3px;
-	}
-
-	::-webkit-scrollbar-thumb:hover {
-		background: color-mix(in oklab, var(--primary), transparent 25%);
-	}
 }
 
-@utility glass {
-	border: 1px solid var(--border);
-	background-color: color-mix(in oklab, var(--card), transparent 50%);
-	backdrop-filter: blur(12px);
+@utility animate-fade-up {
+	opacity: 0;
+	animation: fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@utility gradient-text {
-	background: linear-gradient(
-		120deg,
-		hsl(0, 0%, 100%) 0%,
-		hsl(97, 96%, 78%) 48%,
-		hsl(98, 98%, 57%) 100%
-	);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-}
+@utility hover-lift {
+	transition-property: transform, border-color, box-shadow, color, background-color;
+	transition-duration: 200ms;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
-@utility gradient-bg {
-	background: linear-gradient(135deg, hsl(98, 98%, 57%), hsl(97, 96%, 76%));
-}
-
-@utility on-hover {
-	transition: background-color 0.2s ease;
-	@variant hover {
-		background-color: color-mix(in oklab, var(--muted), var(--hover-darken-color) 3%);
+	@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+		&:hover {
+			transform: translateY(-1.5px) scale(1.003);
+			box-shadow: 0 4px 14px -8px color-mix(in oklab, var(--primary) 12%, transparent);
+		}
 	}
 }
 
-@utility glow-orb {
-	position: absolute;
-	border-radius: 9999px;
-	filter: blur(120px);
-	pointer-events: none;
+@keyframes scroll-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(32px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
 }
 
-@utility animate-infinite-scroll {
-	animation: infinite-scroll 30s linear infinite;
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.scroll-reveal {
+			animation: scroll-reveal ease-out both;
+			animation-timeline: view();
+			animation-range: entry 5% cover 42%;
+		}
+	}
 }
 
-@utility animate-pulse-glow {
-	animation: pulse-glow 4s ease-in-out infinite;
-}
+@media (prefers-reduced-motion: reduce) {
+	.animate-fade-up {
+		opacity: 1;
+		transform: none;
+		animation: none;
+		transition: none;
+	}
 
-@utility scroll-paused {
-	animation-play-state: paused;
-}
-
-@utility scrollbar-hide {
-	-ms-overflow-style: none;
-	scrollbar-width: none;
-	&::-webkit-scrollbar {
-		display: none;
+	.animate-pulse-glow {
+		animation: none;
 	}
 }

@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
-import { LuClock, LuHeadphones, LuSlidersHorizontal, LuZap } from "react-icons/lu";
-import { FAQ } from "@/components/home/faq";
-import { Platforms } from "@/components/home/platforms";
+import { LuArrowRight, LuClock, LuHeadphones, LuListMusic, LuZap } from "react-icons/lu";
+import { type FAQItem, HomeFAQ } from "@/components/home/faq";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 
 const FEATURES = [
 	{
 		icon: LuHeadphones,
 		title: "High Quality Audio",
 		description:
-			"Crystal clear audio streaming with support for multiple formats and lossless quality playback.",
+			"Crystal clear audio streaming with support for multiple formats and clean, unaltered playback.",
 	},
 	{
 		icon: LuZap,
@@ -21,74 +19,70 @@ const FEATURES = [
 	},
 	{
 		icon: LuClock,
-		title: "24/7 Uptime",
+		title: "Reliable Uptime",
 		description:
-			"Always online and ready to play your favorite tracks. Reliable hosting with 99.9% uptime.",
+			"Always online and ready to join when you want music. Reliable hosting with 99.9% uptime.",
 	},
 	{
-		icon: LuSlidersHorizontal,
-		title: "Audio Filters",
+		icon: LuListMusic,
+		title: "Playlists & Favorites",
 		description:
-			"Customize your listening experience with bass boost, nightcore, vaporwave, and more filters.",
+			"Save liked tracks, organize custom playlists, and view your server listening stats right in Discord.",
 	},
 ];
 
 const HOW_IT_WORKS = [
 	{
 		step: 1,
+		label: "01",
 		title: "Invite Kyo",
-		description: "Add Kyo to your Discord server with one click.",
+		description: "Add Kyo to your Discord server with one click and approve permissions.",
 	},
 	{
 		step: 2,
+		label: "02",
 		title: "Join a Voice Channel",
-		description: "Hop into any voice channel in your server.",
+		description: "Hop into any voice channel in your server with your friends.",
 	},
-	{ step: 3, title: "Play Music", description: "Use /play to start jamming. It's that simple!" },
+	{
+		step: 3,
+		label: "03",
+		title: "Play Music",
+		description: "Use /play followed by a song or link to start listening right away.",
+	},
 ];
 
-const FAQS = [
-	{
-		question: "How do I add Kyo to my Discord server?",
-		answer:
-			"Click Authorize, choose your server, and approve the requested permissions. Kyo will be ready to use in your server right away.",
-	},
+const HOME_FAQ: FAQItem[] = [
 	{
 		question: "Which music platforms does Kyo support?",
 		answer:
-			"Kyo supports Spotify, Apple Music, SoundCloud, Deezer, Tidal, JioSaavn, Amazon Music, YouTube Music, and Gaana, so you can play music from the services you already use.",
+			"Kyo streams from 9+ platforms including Spotify, Apple Music, SoundCloud, Deezer, Tidal, JioSaavn, Amazon Music, YouTube Music, and Gaana.",
 	},
 	{
-		question: "How do I start playing music?",
+		question: "Why is there no 24/7 mode?",
 		answer:
-			"Join a voice channel and use the /play command with a song, artist, or URL. Kyo will add the result to your queue and start playback.",
+			"Keeping a bot idle in an empty voice channel wastes resources. Kyo stays fast by joining when you want music and leaving when you are done.",
 	},
 	{
-		question: "Can multiple people control the queue?",
+		question: "Why is there a queue limit?",
 		answer:
-			"Yes. Queue controls are available to members with the appropriate Discord permissions, and server moderators can manage playback access.",
+			"Kyo is completely free, so a queue limit prevents overload and keeps playback responsive for every server.",
 	},
 	{
-		question: "Where can I get help?",
+		question: "Why are there no audio filters?",
 		answer:
-			"Join the Kyo Discord support server through the Discord link in the navigation or footer to ask questions and report issues.",
+			"We skip filters so tracks play cleanly the way they were meant to sound, without distortion.",
+	},
+	{
+		question: "Where can I get help or check uptime?",
+		answer:
+			"Join our Discord support server anytime for help, or open the Status page to check live bot and node health.",
 	},
 ];
 
 const homeSchema = {
 	"@context": "https://schema.org",
 	"@graph": [
-		{
-			"@type": "FAQPage",
-			mainEntity: FAQS.map((faq) => ({
-				"@type": "Question",
-				name: faq.question,
-				acceptedAnswer: {
-					"@type": "Answer",
-					text: faq.answer,
-				},
-			})),
-		},
 		{
 			"@type": "HowTo",
 			name: "How to play music with Kyo",
@@ -97,6 +91,17 @@ const homeSchema = {
 				position: item.step,
 				name: item.title,
 				text: item.description,
+			})),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: HOME_FAQ.map((item) => ({
+				"@type": "Question",
+				name: item.question,
+				acceptedAnswer: {
+					"@type": "Answer",
+					text: item.answer,
+				},
 			})),
 		},
 	],
@@ -111,107 +116,93 @@ export default function Home() {
 					__html: JSON.stringify(homeSchema).replace(/</g, "\\u003c"),
 				}}
 			/>
-			<section className="relative flex min-h-screen items-center justify-center overflow-hidden py-24 md:min-h-[calc(100vh-4rem)] md:py-28 lg:py-32">
-				<div className="w-full px-4">
-					<div className="relative z-10 mx-auto max-w-7xl text-center">
-						<div>
-							<h1 className="mx-auto max-w-4xl text-balance font-black text-[3.5rem] leading-[1.08] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-								<span className="text-foreground">Keep the music going</span>
-								<br />
-								<span className="gradient-text inline-block px-2 font-medium italic">with Kyo</span>
-							</h1>
-						</div>
-						<div>
-							<p className="mx-auto mt-6 max-w-xl px-4 text-base text-muted-foreground leading-relaxed sm:text-lg md:text-xl">
-								Crystal-clear music, smart queues, and powerful controls for every Discord server.
-							</p>
-						</div>
-						<div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:mt-12">
+
+			<section className="relative flex min-h-[min(74svh,42rem)] items-center justify-center overflow-hidden py-20 sm:py-24 md:py-28">
+				<div className="relative mx-auto w-full max-w-4xl px-6">
+					<div className="mx-auto max-w-2xl text-center">
+						<h1 className="animate-fade-up text-balance font-semibold text-4xl text-foreground tracking-[-0.04em] sm:text-6xl md:text-[64px] md:leading-[1.06]">
+							Keep the music going
+							<br />
+							<span className="text-muted-foreground">with Kyo</span>
+							<span className="text-primary">.</span>
+						</h1>
+
+						<p
+							className="animate-fade-up mx-auto mt-5 max-w-lg text-base text-muted-foreground leading-relaxed sm:text-[17px]"
+							style={{ animationDelay: "80ms" }}
+						>
+							High-fidelity audio streaming for Discord servers. Nine music platforms, instant
+							playback, and zero clutter.
+						</p>
+
+						<div
+							className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
+							style={{ animationDelay: "150ms" }}
+						>
 							<Button
 								asChild
-								className="on-hover gradient-bg h-12 w-[52vw] min-w-0 max-w-135 rounded-full px-5 font-bold text-base transition-transform duration-200 ease-out hover:-translate-y-0.5 sm:h-14"
+								className="group hover-lift h-10 rounded-none bg-primary px-5 font-semibold text-primary-foreground text-sm hover:bg-primary/90 active:scale-98 active:bg-primary/90"
 							>
 								<Link
 									href="/invite"
 									prefetch={false}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="flex items-center justify-center gap-3"
+									className="inline-flex items-center justify-center gap-2"
 								>
-									<FaDiscord className="h-6 w-6" />
-									Authorize
+									<FaDiscord aria-hidden="true" className="size-4" />
+									<span>Authorize</span>
+									<LuArrowRight
+										aria-hidden="true"
+										className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-active:translate-x-0.5"
+									/>
 								</Link>
 							</Button>
-							<Button
-								asChild
-								variant="ghost"
-								className="on-hover h-12 w-[52vw] min-w-0 max-w-135 rounded-full border-2 border-border bg-card/40 px-5 font-bold text-base text-foreground transition-transform duration-200 ease-out hover:-translate-y-0.5 sm:h-14"
-							>
-								<Link href="/commands">Commands</Link>
-							</Button>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<Platforms />
-
-			<section className="relative overflow-hidden py-24">
-				<div className="glow-orb top-0 right-0 h-75 w-75 animate-pulse-glow bg-primary/8 md:h-100 md:w-100" />
-				<div className="w-full px-4">
-					<div className="relative z-10 mx-auto max-w-7xl">
-						<div className="mb-14">
-							<span className="font-semibold text-primary text-xs uppercase tracking-widest">
-								Features
-							</span>
-							<h2 className="mt-2 font-bold text-3xl text-foreground md:text-4xl">
-								Why Choose Kyo?
-							</h2>
-							<p className="mt-3 max-w-lg text-muted-foreground">
-								Packed with features that make your music experience seamless.
-							</p>
-						</div>
-						<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-							{FEATURES.map((feature) => (
-								<div key={feature.title}>
-									<Card className="h-full border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30">
-										<CardContent>
-											<feature.icon className="mb-4 h-9 w-9 text-primary" />
-											<h3 className="mb-2 font-semibold text-foreground">{feature.title}</h3>
-											<p className="text-muted-foreground text-sm">{feature.description}</p>
-										</CardContent>
-									</Card>
-								</div>
-							))}
-						</div>
+			<section id="how-it-works" className="border-border/60 border-t py-16 md:py-24">
+				<div className="mx-auto max-w-4xl px-6">
+					<div className="scroll-reveal mx-auto max-w-xl text-center">
+						<p className="font-mono text-[11px] text-primary/80 uppercase tracking-[0.2em]">
+							Quick Start
+						</p>
+						<h2 className="mt-2.5 font-bold text-2xl text-foreground tracking-[-0.03em] sm:text-4xl">
+							Up and running in seconds.
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
+							No complex dashboard configuration required.
+						</p>
 					</div>
-				</div>
-			</section>
 
-			<section className="relative overflow-hidden py-24">
-				<div className="glow-orb bottom-0 left-0 h-62.5 w-62.5 animate-pulse-glow bg-primary/8 md:h-87.5 md:w-87.5" />
-				<div className="w-full px-4">
-					<div className="relative z-10 mx-auto max-w-7xl">
-						<div className="mb-14">
-							<span className="font-semibold text-primary text-xs uppercase tracking-widest">
-								Getting Started
-							</span>
-							<h2 className="mt-2 font-bold text-3xl text-foreground md:text-4xl">
-								3 Simple Steps
-							</h2>
-						</div>
-						<div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+					<div className="scroll-reveal mt-8 border border-border/80 bg-border/80">
+						<div className="grid grid-cols-1 gap-px md:grid-cols-3">
 							{HOW_IT_WORKS.map((item) => (
-								<div key={item.step}>
-									<Card className="h-full border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30">
-										<CardContent>
-											<div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 font-bold text-primary text-sm">
-												{item.step}
-											</div>
-											<h3 className="mb-2 font-semibold text-foreground">{item.title}</h3>
-											<p className="text-muted-foreground text-sm">{item.description}</p>
-										</CardContent>
-									</Card>
+								<div
+									key={item.step}
+									className="group hover-lift relative bg-background p-4 hover:z-10 hover:ring-1 hover:ring-primary/35 sm:p-5"
+								>
+									<span className="inline-flex size-6 items-center justify-center border border-border bg-card font-mono text-[10px] text-primary/90 tabular-nums transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary/10">
+										{item.label}
+									</span>
+									<h3 className="mt-3 font-semibold text-foreground text-sm tracking-tight transition-colors duration-200 group-hover:text-primary sm:text-[15px]">
+										{item.title}
+									</h3>
+									<p className="mt-1.5 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+										{item.step === 3 ? (
+											<>
+												Use{" "}
+												<code className="border border-border bg-card px-1.5 py-0.5 font-mono text-foreground text-xs transition-colors duration-200 group-hover:border-primary/40 group-hover:text-primary">
+													/play
+												</code>{" "}
+												followed by a song or link to start listening right away.
+											</>
+										) : (
+											item.description
+										)}
+									</p>
 								</div>
 							))}
 						</div>
@@ -219,22 +210,67 @@ export default function Home() {
 				</div>
 			</section>
 
-			<section className="relative overflow-hidden py-24">
-				<div className="glow-orb top-0 right-0 h-75 w-75 animate-pulse-glow bg-primary/8 md:h-100 md:w-100" />
-				<div className="w-full px-4">
-					<div className="relative z-10 mx-auto max-w-3xl">
-						<div className="mb-10 text-center">
-							<span className="font-semibold text-primary text-xs uppercase tracking-widest">
-								FAQ
-							</span>
-							<h2 className="mt-2 font-bold text-3xl text-foreground md:text-4xl">
-								Frequently Asked Questions
-							</h2>
-							<p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-								Everything you need to know about getting started with Kyo.
-							</p>
+			<section id="features" className="border-border/60 border-t py-16 md:py-24">
+				<div className="mx-auto max-w-4xl px-6">
+					<div className="scroll-reveal mx-auto max-w-xl text-center">
+						<p className="font-mono text-[11px] text-primary/80 uppercase tracking-[0.2em]">
+							Features
+						</p>
+						<h2 className="mt-2.5 font-bold text-2xl text-foreground tracking-[-0.03em] sm:text-4xl">
+							Built for uninterrupted listening.
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
+							Everything a server needs for music playback, engineered to stay fast and out of the
+							way.
+						</p>
+					</div>
+
+					<div className="scroll-reveal mt-8 border border-border/80 bg-border/80">
+						<div className="grid grid-cols-1 gap-px sm:grid-cols-2">
+							{FEATURES.map((feature) => (
+								<div
+									key={feature.title}
+									className="group hover-lift relative bg-background p-4 hover:z-10 hover:ring-1 hover:ring-primary/35 sm:p-5"
+								>
+									<span className="inline-flex size-8 items-center justify-center border border-border bg-card text-primary transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary/10">
+										<feature.icon aria-hidden="true" className="size-4" />
+									</span>
+									<h3 className="mt-3 font-semibold text-foreground text-sm tracking-tight transition-colors duration-200 group-hover:text-primary sm:text-[15px]">
+										{feature.title}
+									</h3>
+									<p className="mt-1 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+										{feature.description}
+									</p>
+								</div>
+							))}
 						</div>
-						<FAQ items={FAQS} />
+					</div>
+				</div>
+			</section>
+
+			<section id="faq" className="border-border/60 border-t py-16 md:py-24">
+				<div className="mx-auto max-w-3xl px-6">
+					<div className="scroll-reveal mx-auto max-w-xl text-center">
+						<p className="font-mono text-[11px] text-primary/80 uppercase tracking-[0.2em]">FAQ</p>
+						<h2 className="mt-2.5 font-bold text-2xl text-foreground tracking-[-0.03em] sm:text-4xl">
+							Frequently Asked Questions
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
+							Quick answers on platforms, playback, and support. Need more help?{" "}
+							<Link
+								href="/discord"
+								prefetch={false}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-block py-1 text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary active:text-primary active:decoration-primary"
+							>
+								Join Discord
+							</Link>
+						</p>
+					</div>
+
+					<div className="scroll-reveal mt-10">
+						<HomeFAQ items={HOME_FAQ} />
 					</div>
 				</div>
 			</section>

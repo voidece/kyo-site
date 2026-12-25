@@ -1,13 +1,3 @@
-export interface Command {
-	name: string;
-	description: {
-		content: string;
-	};
-	aliases: string[];
-	cooldown: number;
-	category: string;
-}
-
 export interface Node {
 	name: string;
 	connected: boolean;

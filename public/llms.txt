@@ -16,6 +16,14 @@ Invite Kyo to a Discord server, join a voice channel, and use /play.
 - YouTube Music
 - Gaana
 
+## Key facts
+
+- Pricing: Completely free to use.
+- Playlists & favorites: Supports saving liked tracks, custom playlists, and server listening stats.
+- No 24/7 mode: Leaves empty voice channels to avoid wasting resources and keep playback responsive.
+- Queue limit: Enforced to prevent overload and keep playback fast across all servers.
+- No audio filters: Tracks play cleanly without distortion.
+
 ## Setup
 
 1. Invite Kyo to your Discord server.
@@ -25,7 +33,12 @@ Invite Kyo to a Discord server, join a voice channel, and use /play.
 ## Pages
 
 - [Home](https://kyobot.bond/): Overview, features, setup, and FAQ.
-- [Commands](https://kyobot.bond/commands): Command list for music, queues, and server settings.
 - [Status](https://kyobot.bond/status): Live bot and Lavalink status.
 - [Privacy Policy](https://kyobot.bond/privacy): What Kyo stores and how data is used.
 - [Terms of Service](https://kyobot.bond/terms): Rules for inviting and using Kyo.
+
+## Links
+
+- [Invite Kyo](https://kyobot.bond/invite): Authorize Kyo on your Discord server.
+- [Discord Support](https://kyobot.bond/discord): Official support server.
+- [Top.gg](https://top.gg/bot/1352131392993230869): Bot listing and voting.

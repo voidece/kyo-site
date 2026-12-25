@@ -20,7 +20,7 @@ const config: NextConfig = {
 				],
 			},
 			{
-				source: "/((?!api|_next|.*\..*).*)",
+				source: "/((?!api|_next|.*\\..*).*)",
 				headers: [
 					{
 						key: "Link",

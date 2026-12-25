@@ -13,42 +13,45 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
 	return (
-		<section className="relative flex flex-1 items-center justify-center overflow-hidden py-24">
-			<div className="glow-orb top-1/4 left-0 h-75 w-75 animate-pulse-glow bg-primary/15 md:h-125 md:w-125" />
-			<div
-				className="glow-orb right-0 bottom-1/4 h-62.5 w-62.5 animate-pulse-glow bg-accent/10 md:h-100 md:w-100"
-				style={{ animationDelay: "2s" }}
-			/>
+		<section className="flex min-h-[min(70svh,36rem)] items-center justify-center px-6 py-20 sm:py-24">
+			<div className="mx-auto max-w-md text-center">
+				<p className="animate-fade-up text-[11px] text-primary/80 uppercase tracking-[0.2em]">
+					Error 404
+				</p>
 
-			<div className="relative z-10 w-full px-4 text-center">
-				<div>
-					<span className="gradient-text select-none font-black text-8xl leading-none tracking-tight sm:text-9xl md:text-[10rem]">
-						404
-					</span>
+				<div
+					className="animate-fade-up mt-3 select-none font-bold text-7xl text-foreground leading-none tracking-[-0.04em] sm:text-8xl"
+					style={{ animationDelay: "60ms" }}
+				>
+					404<span className="text-primary">.</span>
 				</div>
 
-				<div className="mx-auto my-6 h-px w-32 bg-border sm:w-48" />
+				<div className="mx-auto my-6 h-px w-24 bg-border" />
 
-				<div>
-					<h1 className="font-bold text-foreground text-xl sm:text-2xl md:text-3xl">
-						Page Not Found
-					</h1>
-				</div>
+				<h1
+					className="animate-fade-up font-semibold text-foreground text-xl tracking-tight sm:text-2xl"
+					style={{ animationDelay: "100ms" }}
+				>
+					Page Not Found
+				</h1>
 
-				<div>
-					<p className="mx-auto mt-3 max-w-xs text-muted-foreground text-sm sm:max-w-sm sm:text-base">
-						Looks like this page went missing. It may have been moved, deleted, or never existed.
-					</p>
-				</div>
+				<p
+					className="animate-fade-up mx-auto mt-2.5 max-w-xs text-muted-foreground text-sm leading-relaxed sm:max-w-sm"
+					style={{ animationDelay: "140ms" }}
+				>
+					Looks like this page went missing. It may have been moved, deleted, or never existed.
+				</p>
 
-				<div className="mt-8 flex items-center justify-center">
+				<div
+					className="animate-fade-up mt-8 flex items-center justify-center"
+					style={{ animationDelay: "180ms" }}
+				>
 					<Button
 						asChild
-						size="lg"
-						className="gradient-bg rounded-full px-8 font-semibold hover:opacity-90"
+						className="hover-lift h-10 rounded-none bg-primary px-6 font-semibold text-primary-foreground text-sm hover:bg-primary/90 active:scale-98 active:bg-primary/90"
 					>
-						<Link href="/" className="flex items-center gap-2">
-							<LuHouse className="h-4 w-4" />
+						<Link href="/" className="inline-flex items-center gap-2">
+							<LuHouse aria-hidden="true" className="size-4" />
 							Return to Home
 						</Link>
 					</Button>

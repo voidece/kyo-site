@@ -1,38 +1,19 @@
 import { connection } from "next/server";
+import { fetchStatus } from "@/lib/status";
 
 export async function GET() {
 	await connection();
 
-	const baseUrl = process.env.BACKEND_API_URL?.trim().replace(/\/$/, "");
-	if (!baseUrl) {
+	const result = await fetchStatus();
+	if (!result.ok) {
 		return Response.json(
-			{ error: "BACKEND_API_URL is not configured" },
-			{ status: 503, headers: { "Cache-Control": "no-store" } },
+			{ error: result.error },
+			{ status: result.status, headers: { "Cache-Control": "no-store" } },
 		);
 	}
 
-	try {
-		const response = await fetch(`${baseUrl}/api/status`, {
-			cache: "no-store",
-			headers: { Accept: "application/json" },
-			signal: AbortSignal.timeout(8000),
-		});
-
-		if (!response.ok) {
-			return Response.json(
-				{ error: "Failed to fetch status from upstream" },
-				{ status: 502, headers: { "Cache-Control": "no-store" } },
-			);
-		}
-
-		return Response.json(await response.json(), {
-			status: 200,
-			headers: { "Cache-Control": "no-store" },
-		});
-	} catch {
-		return Response.json(
-			{ error: "Failed to fetch status from upstream" },
-			{ status: 502, headers: { "Cache-Control": "no-store" } },
-		);
-	}
+	return Response.json(result.data, {
+		status: 200,
+		headers: { "Cache-Control": "no-store" },
+	});
 }
