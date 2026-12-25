@@ -1,15 +1,6 @@
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
-import {
-	LuClock,
-	LuHeadphones,
-	LuListMusic,
-	LuRadio,
-	LuShield,
-	LuSlidersHorizontal,
-	LuVolume2,
-	LuZap,
-} from "react-icons/lu";
+import { LuClock, LuHeadphones, LuSlidersHorizontal, LuZap } from "react-icons/lu";
 import { FAQ } from "@/components/home/faq";
 import { Platforms } from "@/components/home/platforms";
 import { Button } from "@/components/ui/button";
@@ -40,27 +31,6 @@ const FEATURES = [
 		description:
 			"Customize your listening experience with bass boost, nightcore, vaporwave, and more filters.",
 	},
-	{
-		icon: LuListMusic,
-		title: "Queue Management",
-		description: "Full queue control with shuffle, loop, skip, and drag-to-reorder functionality.",
-	},
-	{
-		icon: LuRadio,
-		title: "Multi-Platform Support",
-		description: "Play from YouTube, Spotify, SoundCloud, and more. All your music in one place.",
-	},
-	{
-		icon: LuShield,
-		title: "Permission System",
-		description:
-			"Fine-grained DJ and admin controls. Manage who can control the bot in your server.",
-	},
-	{
-		icon: LuVolume2,
-		title: "Volume Control",
-		description: "Smooth volume adjustment with per-server settings that persist between sessions.",
-	},
 ];
 
 const HOW_IT_WORKS = [
@@ -86,7 +56,7 @@ const FAQS = [
 	{
 		question: "Which music platforms does Kyo support?",
 		answer:
-			"Kyo supports popular sources including YouTube, Spotify, and SoundCloud, so you can play music from the services you already use.",
+			"Kyo supports Spotify, Apple Music, SoundCloud, Deezer, Tidal, JioSaavn, Amazon Music, YouTube Music, and Gaana, so you can play music from the services you already use.",
 	},
 	{
 		question: "How do I start playing music?",
@@ -105,17 +75,31 @@ const FAQS = [
 	},
 ];
 
-const faqSchema = {
+const homeSchema = {
 	"@context": "https://schema.org",
-	"@type": "FAQPage",
-	mainEntity: FAQS.map((faq) => ({
-		"@type": "Question",
-		name: faq.question,
-		acceptedAnswer: {
-			"@type": "Answer",
-			text: faq.answer,
+	"@graph": [
+		{
+			"@type": "FAQPage",
+			mainEntity: FAQS.map((faq) => ({
+				"@type": "Question",
+				name: faq.question,
+				acceptedAnswer: {
+					"@type": "Answer",
+					text: faq.answer,
+				},
+			})),
 		},
-	})),
+		{
+			"@type": "HowTo",
+			name: "How to play music with Kyo",
+			step: HOW_IT_WORKS.map((item) => ({
+				"@type": "HowToStep",
+				position: item.step,
+				name: item.title,
+				text: item.description,
+			})),
+		},
+	],
 };
 
 export default function Home() {
@@ -124,7 +108,7 @@ export default function Home() {
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+					__html: JSON.stringify(homeSchema).replace(/</g, "\\u003c"),
 				}}
 			/>
 			<section className="relative flex min-h-screen items-center justify-center overflow-hidden py-24 md:min-h-[calc(100vh-4rem)] md:py-28 lg:py-32">
@@ -149,6 +133,7 @@ export default function Home() {
 							>
 								<Link
 									href="/invite"
+									prefetch={false}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="flex items-center justify-center gap-3"
@@ -187,7 +172,7 @@ export default function Home() {
 							</p>
 						</div>
 						<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-							{FEATURES.slice(0, 4).map((feature) => (
+							{FEATURES.map((feature) => (
 								<div key={feature.title}>
 									<Card className="h-full border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30">
 										<CardContent>

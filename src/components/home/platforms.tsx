@@ -22,6 +22,21 @@ const PLATFORMS = [
 	{ name: "Gaana", icon: LuMusic2 },
 ];
 
+function PlatformCard({
+	name,
+	icon: Icon,
+}: {
+	name: string;
+	icon: (typeof PLATFORMS)[number]["icon"];
+}) {
+	return (
+		<div className="flex h-23 w-[min(60vw,300px)] shrink-0 items-center justify-start gap-3 rounded-3xl border-2 border-border bg-card/60 px-5 font-semibold text-foreground text-lg backdrop-blur-sm sm:h-23 sm:gap-4 sm:px-6 sm:text-xl">
+			<Icon aria-hidden="true" className="size-7 text-muted-foreground sm:size-8" />
+			<span>{name}</span>
+		</div>
+	);
+}
+
 export function Platforms() {
 	return (
 		<section
@@ -37,18 +52,18 @@ export function Platforms() {
 				</p>
 				<div className="w-full overflow-hidden py-2">
 					<div className="hover:scroll-paused flex w-max animate-infinite-scroll gap-6 whitespace-nowrap">
-						{PLATFORMS.flatMap((platform) => [
-							{ ...platform, key: platform.name },
-							{ ...platform, key: `${platform.name}-duplicate` },
-						]).map(({ name, icon: Icon, key }) => (
-							<div
-								key={key}
-								className="flex h-23 w-[min(60vw,300px)] shrink-0 items-center justify-start gap-3 rounded-3xl border-2 border-border bg-card/60 px-5 font-semibold text-foreground text-lg backdrop-blur-sm sm:h-23 sm:gap-4 sm:px-6 sm:text-xl"
-							>
-								<Icon aria-hidden="true" className="size-7 text-muted-foreground sm:size-8" />
-								<span>{name}</span>
-							</div>
+						{PLATFORMS.map((platform) => (
+							<PlatformCard key={platform.name} name={platform.name} icon={platform.icon} />
 						))}
+						<div className="contents" aria-hidden="true">
+							{PLATFORMS.map((platform) => (
+								<PlatformCard
+									key={`${platform.name}-duplicate`}
+									name={platform.name}
+									icon={platform.icon}
+								/>
+							))}
+						</div>
 					</div>
 				</div>
 			</div>

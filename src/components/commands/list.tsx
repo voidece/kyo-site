@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuCheck, LuCopy } from "react-icons/lu";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -10,14 +10,22 @@ import type { Command } from "@/types";
 
 function CommandCard({ cmd }: { cmd: Command }) {
 	const [copied, setCopied] = useState(false);
+	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const displayName = cmd.name.startsWith("/") ? cmd.name.slice(1) : cmd.name;
 	const bareUsage = `/${displayName}`;
+
+	useEffect(() => {
+		return () => {
+			if (timeoutRef.current) clearTimeout(timeoutRef.current);
+		};
+	}, []);
 
 	const handleCopy = async () => {
 		try {
 			await navigator.clipboard.writeText(bareUsage);
 			setCopied(true);
-			setTimeout(() => setCopied(false), 1500);
+			if (timeoutRef.current) clearTimeout(timeoutRef.current);
+			timeoutRef.current = setTimeout(() => setCopied(false), 1500);
 		} catch {
 			/* ignore */
 		}
@@ -70,6 +78,7 @@ function CommandCard({ cmd }: { cmd: Command }) {
 						<button
 							type="button"
 							onClick={handleCopy}
+							aria-label={`Copy ${bareUsage}`}
 							className={cn(
 								"flex shrink-0 cursor-pointer items-center gap-1.5 font-medium text-xs transition-colors sm:text-sm",
 								copied ? "text-primary" : "text-muted-foreground hover:text-primary",

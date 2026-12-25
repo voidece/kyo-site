@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Michroma, Sofia_Sans_Condensed } from "next/font/google";
+import { Inter, Sofia_Sans_Condensed } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -9,13 +9,6 @@ import { QueryProvider } from "@/components/providers/query-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const BASE_URL = "https://kyobot.bond";
-
-const michroma = Michroma({
-	weight: "400",
-	subsets: ["latin"],
-	display: "swap",
-	variable: "--font-michroma",
-});
 
 const sofia = Sofia_Sans_Condensed({
 	subsets: ["latin"],
@@ -36,38 +29,29 @@ export const metadata: Metadata = {
 		default: "Kyo – Discord Music Bot",
 		template: "%s | Kyo",
 	},
-	/*
-	verification: {
-		google: "",
-	},
-	*/
 	description:
-		"Play music in Discord with fast playback, clear audio, and support for YouTube, Spotify, and SoundCloud.",
+		"Play music in Discord with fast playback, clear audio, and support for Spotify, Apple Music, SoundCloud, Deezer, Tidal, JioSaavn, Amazon Music, YouTube Music, and Gaana.",
 	authors: [{ name: "Void" }],
 	creator: "Void",
 	publisher: "Void",
 	robots: {
 		index: true,
 		follow: true,
-		googleBot: {
-			index: true,
-			follow: true,
-			"max-video-preview": -1,
-			"max-image-preview": "large",
-			"max-snippet": -1,
-		},
+	},
+	alternates: {
+		canonical: BASE_URL,
 	},
 	openGraph: {
 		type: "website",
 		locale: "en_US",
 		url: BASE_URL,
 		siteName: "Kyo",
-		title: "Kyo",
+		title: "Kyo – Discord Music Bot",
 		description:
-			"Stream music in Discord from YouTube, Spotify, and SoundCloud with smooth playback and clear audio.",
+			"Play music in Discord with fast playback, clear audio, and support for Spotify, Apple Music, SoundCloud, and more.",
 	},
-	alternates: {
-		canonical: BASE_URL,
+	twitter: {
+		card: "summary",
 	},
 	icons: {
 		icon: "/favicon.ico",
@@ -86,18 +70,29 @@ export const viewport: Viewport = {
 
 const schema = {
 	"@context": "https://schema.org",
-	"@type": "SoftwareApplication",
-	name: "Kyo",
-	applicationCategory: "MusicApplication",
-	operatingSystem: "Discord",
-	url: BASE_URL,
-	description:
-		"Play music in Discord with fast playback, clear audio, and support for YouTube, Spotify, and SoundCloud.",
-	offers: {
-		"@type": "Offer",
-		price: "0",
-		priceCurrency: "USD",
-	},
+	"@graph": [
+		{
+			"@type": "Organization",
+			name: "Kyo",
+			url: BASE_URL,
+			sameAs: ["https://discord.gg/cpT6Ycehv9", "https://top.gg/bot/1352131392993230869"],
+		},
+		{
+			"@type": "SoftwareApplication",
+			name: "Kyo",
+			applicationCategory: "MusicApplication",
+			operatingSystem: "Discord",
+			url: BASE_URL,
+			description:
+				"Play music in Discord with fast playback, clear audio, and support for Spotify, Apple Music, SoundCloud, and more.",
+			image: `${BASE_URL}/logo.jpg`,
+			offers: {
+				"@type": "Offer",
+				price: "0",
+				priceCurrency: "USD",
+			},
+		},
+	],
 };
 
 export default function RootLayout({
@@ -106,11 +101,7 @@ export default function RootLayout({
 	children: ReactNode;
 }>) {
 	return (
-		<html
-			lang="en"
-			data-scroll-behavior="smooth"
-			className={`${michroma.variable} ${sofia.variable} ${inter.variable}`}
-		>
+		<html lang="en" data-scroll-behavior="smooth" className={`${sofia.variable} ${inter.variable}`}>
 			<body className="font-sans antialiased">
 				<script
 					type="application/ld+json"

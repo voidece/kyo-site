@@ -4,7 +4,7 @@ import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -19,8 +19,34 @@ const links = [
 export function Navbar() {
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const [mobileMenuRendered, setMobileMenuRendered] = useState(false);
+	const menuRef = useRef<HTMLDivElement>(null);
+	const toggleRef = useRef<HTMLButtonElement>(null);
 	const pathname = usePathname();
 	const isMobile = useIsMobile();
+
+	useEffect(() => {
+		if (!mobileOpen) return;
+
+		const handlePointerDown = (event: PointerEvent) => {
+			const target = event.target as Node | null;
+			if (!target) return;
+			if (menuRef.current?.contains(target) || toggleRef.current?.contains(target)) {
+				return;
+			}
+			setMobileOpen(false);
+		};
+
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setMobileOpen(false);
+		};
+
+		document.addEventListener("pointerdown", handlePointerDown, true);
+		document.addEventListener("keydown", handleKeyDown);
+		return () => {
+			document.removeEventListener("pointerdown", handlePointerDown, true);
+			document.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [mobileOpen]);
 
 	return (
 		<nav
@@ -40,7 +66,7 @@ export function Navbar() {
 							alt="Kyo"
 							width={42}
 							height={42}
-							priority
+							loading="eager"
 							className="size-9 rounded-full object-cover transition-transform group-hover:scale-105 sm:size-11"
 						/>
 					</Link>
@@ -52,6 +78,9 @@ export function Navbar() {
 								<Link
 									key={link.href}
 									href={link.href}
+									prefetch={link.href === "/discord" ? false : undefined}
+									target={link.href === "/discord" ? "_blank" : undefined}
+									rel={link.href === "/discord" ? "noopener noreferrer" : undefined}
 									className={cn(
 										"rounded-full px-4 py-2 font-semibold text-sm transition-colors hover:bg-muted hover:text-foreground",
 										pathname === link.href ? "bg-muted text-foreground" : "text-muted-foreground",
@@ -68,11 +97,12 @@ export function Navbar() {
 						asChild
 						className="gradient-bg hidden rounded-full font-semibold hover:opacity-90 md:inline-flex"
 					>
-						<Link href="/invite" target="_blank" rel="noopener noreferrer">
+						<Link href="/invite" prefetch={false} target="_blank" rel="noopener noreferrer">
 							Invite
 						</Link>
 					</Button>
 					<Button
+						ref={toggleRef}
 						variant="outline"
 						className="on-hover h-10 min-w-0 justify-center gap-2 rounded-full border-foreground/10 bg-muted/60 px-5 font-semibold text-base sm:h-12 sm:px-6 sm:text-lg md:hidden"
 						onClick={() => {
@@ -80,6 +110,8 @@ export function Navbar() {
 							setMobileMenuRendered(true);
 						}}
 						aria-expanded={mobileOpen}
+						aria-controls="mobile-navigation"
+						aria-label="Toggle menu"
 					>
 						<span>Menu</span>
 						{isMobile && mobileOpen ? <LuX /> : <LuMenu />}
@@ -89,6 +121,8 @@ export function Navbar() {
 
 			{(mobileMenuRendered || (isMobile && mobileOpen)) && (
 				<div
+					ref={menuRef}
+					id="mobile-navigation"
 					className={`motion-collapse ${isMobile && mobileOpen ? "motion-collapse-open" : ""} mx-auto mt-2 w-[calc(100%-1rem)] max-w-xl overflow-hidden rounded-3xl border border-foreground/10 bg-background/80 shadow-xl backdrop-blur-sm md:hidden`}
 					onTransitionEnd={(event) => {
 						if (!(isMobile && mobileOpen) && event.propertyName === "grid-template-rows") {
@@ -102,6 +136,9 @@ export function Navbar() {
 								<Link
 									key={link.href}
 									href={link.href}
+									prefetch={link.href === "/discord" ? false : undefined}
+									target={link.href === "/discord" ? "_blank" : undefined}
+									rel={link.href === "/discord" ? "noopener noreferrer" : undefined}
 									onClick={() => setMobileOpen(false)}
 									className={cn(
 										"on-hover rounded-2xl px-4 py-3 font-semibold text-base transition-colors",
@@ -114,6 +151,7 @@ export function Navbar() {
 							<Button asChild className="gradient-bg mt-1 rounded-lg">
 								<Link
 									href="/invite"
+									prefetch={false}
 									target="_blank"
 									rel="noopener noreferrer"
 									onClick={() => setMobileOpen(false)}

@@ -1,14 +1,31 @@
 # Kyo
 
-> Kyo is a Discord music bot that streams music from YouTube, Spotify, and SoundCloud with fast playback and clear audio.
+> Kyo is a free Discord music bot that plays music from Spotify, Apple Music, SoundCloud, Deezer, Tidal, JioSaavn, Amazon Music, YouTube Music, and Gaana.
+
+Invite Kyo to a Discord server, join a voice channel, and use /play.
+
+## Supported platforms
+
+- Spotify
+- Apple Music
+- SoundCloud
+- Deezer
+- Tidal
+- JioSaavn
+- Amazon Music
+- YouTube Music
+- Gaana
+
+## Setup
+
+1. Invite Kyo to your Discord server.
+2. Join a voice channel.
+3. Use /play to start music.
 
 ## Pages
 
-- [Home](https://kyobot.bond/): Overview of Kyo, its features, and how to add it to a Discord server.
-- [Commands](https://kyobot.bond/commands): Full list of Kyo's commands for playing music, managing queues, and more.
-- [Status](https://kyobot.bond/status): Real-time bot status, latency, and uptime.
-
-## Optional
-
-- [Privacy Policy](https://kyobot.bond/privacy): How Kyo handles user data.
-- [Terms of Service](https://kyobot.bond/terms): Terms and conditions for using Kyo.
+- [Home](https://kyobot.bond/): Overview, features, setup, and FAQ.
+- [Commands](https://kyobot.bond/commands): Command list for music, queues, and server settings.
+- [Status](https://kyobot.bond/status): Live bot and Lavalink status.
+- [Privacy Policy](https://kyobot.bond/privacy): What Kyo stores and how data is used.
+- [Terms of Service](https://kyobot.bond/terms): Rules for inviting and using Kyo.

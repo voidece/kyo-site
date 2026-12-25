@@ -19,7 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
-import { formatBytes } from "@/lib/format";
+import { clampPercent, formatBytes, ratioPercent } from "@/lib/format";
 import type { Node, Status } from "@/types";
 
 export function BotStatistics({ status }: { status: Status }) {
@@ -60,10 +60,10 @@ export function BotStatistics({ status }: { status: Status }) {
 export function LavalinkNodeCard({ node }: { node: Node }) {
 	const [expanded, setExpanded] = useState(false);
 
-	const cpuUsage = node.cpu.load.lavalink;
-	const systemCpu = node.cpu.load.system;
-	const heapUsage = (node.memory.used / node.memory.allocated) * 100;
-	const realMemoryUsage = (node.memory.used / node.memory.reservable) * 100;
+	const cpuUsage = clampPercent(node.cpu.load.lavalink);
+	const systemCpu = clampPercent(node.cpu.load.system);
+	const heapUsage = ratioPercent(node.memory.used, node.memory.allocated);
+	const realMemoryUsage = ratioPercent(node.memory.used, node.memory.reservable);
 
 	return (
 		<Card className="overflow-hidden border-border bg-card/40 backdrop-blur-sm">

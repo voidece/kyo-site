@@ -1,9 +1,29 @@
-import { getCommands } from "@/actions";
+import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { CommandSearch } from "@/components/commands/search";
 import type { Command } from "@/types";
+import { GET } from "../api/commands/route";
+
+export const metadata: Metadata = {
+	title: "Commands",
+	description:
+		"Browse Kyo Discord music bot commands for playback, queues, playlists, filters, and server configuration.",
+	alternates: {
+		canonical: "/commands",
+	},
+};
+
+async function getCommands(): Promise<Command[] | null> {
+	"use cache";
+	cacheLife("days");
+
+	const response = await GET();
+	if (!response.ok) return null;
+	return (await response.json()) as Command[];
+}
 
 export default async function Commands() {
-	const commands: Command[] | null = await getCommands().catch(() => null);
+	const commands = await getCommands();
 
 	return (
 		<section className="py-24">

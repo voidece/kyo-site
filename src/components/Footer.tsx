@@ -2,13 +2,9 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
-async function CopyrightYear() {
+export async function Footer() {
 	"use cache";
-	cacheLife("days");
-	return <>{new Date().getFullYear()}</>;
-}
-
-export function Footer() {
+	cacheLife("max");
 	return (
 		<footer className="border-border border-t bg-background">
 			<div className="w-full px-4">
@@ -24,9 +20,9 @@ export function Footer() {
 							</p>
 						</div>
 						<div>
-							<h4 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
+							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
 								Legal
-							</h4>
+							</h2>
 							<ul className="space-y-2">
 								<li>
 									<Link
@@ -47,13 +43,14 @@ export function Footer() {
 							</ul>
 						</div>
 						<div>
-							<h4 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
+							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
 								Links
-							</h4>
+							</h2>
 							<ul className="space-y-2">
 								<li>
 									<Link
 										href="/discord"
+										prefetch={false}
 										target="_blank"
 										rel="noopener noreferrer"
 										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
@@ -64,6 +61,7 @@ export function Footer() {
 								<li>
 									<Link
 										href="/vote"
+										prefetch={false}
 										target="_blank"
 										rel="noopener noreferrer"
 										className="text-muted-foreground text-sm transition-colors hover:text-foreground"
@@ -74,9 +72,9 @@ export function Footer() {
 							</ul>
 						</div>
 						<div>
-							<h4 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
+							<h2 className="mb-3 font-semibold text-foreground text-sm uppercase tracking-wider">
 								Pages
-							</h4>
+							</h2>
 							<ul className="space-y-2">
 								<li>
 									<Link
@@ -98,7 +96,7 @@ export function Footer() {
 						</div>
 					</div>
 					<div className="mt-10 border-border border-t pt-6 text-center text-muted-foreground text-sm">
-						&copy; <CopyrightYear /> Kyo. All rights reserved.
+						&copy; {new Date().getFullYear()} Kyo. All rights reserved.
 					</div>
 				</div>
 			</div>

@@ -1,18 +1,27 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
+export const metadata: Metadata = {
+	title: "Privacy Policy",
+	description: "Learn how Kyo handles your data and protects your privacy.",
+	alternates: {
+		canonical: "/privacy",
+	},
+};
+
 export default function Privacy() {
 	return (
-		<section className="font-(family-name:--font-sofia) relative overflow-hidden py-24">
+		<section className="relative overflow-hidden py-24">
 			<div className="glow-orb top-0 right-0 h-75 w-75 animate-pulse-glow bg-primary/8 md:h-100 md:w-100" />
 			<div className="glow-orb bottom-0 left-0 h-62.5 w-62.5 animate-pulse-glow bg-accent/8 md:h-87.5 md:w-87.5" />
 
 			<div className="relative z-10 w-full px-6 sm:px-8">
 				<div className="mx-auto max-w-3xl">
-					<main className="max-w-3xl">
+					<article className="max-w-3xl">
 						<header className="mb-14 animate-slide-up">
-							<h1 className="mt-4 font-[--font-michroma] font-bold text-4xl text-foreground tracking-tight sm:text-5xl">
+							<h1 className="mt-4 font-bold text-4xl text-foreground tracking-tight sm:text-5xl">
 								Your data, protected.
 							</h1>
 							<p className="mt-4 text-muted-foreground text-sm leading-relaxed sm:text-base">
@@ -20,40 +29,40 @@ export default function Privacy() {
 								nothing more, nothing personal.
 							</p>
 							<p className="mt-3 text-muted-foreground text-xs sm:text-sm">
-								Effective August 2026 · Last updated September 6, 2026
+								Effective August 2026 · Last updated December 25, 2026
 							</p>
 						</header>
 
 						<div className="space-y-10">
 							<section id="introduction" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">1.</span>Introduction
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
-									Kyo (&quot;us&quot;, &quot;we&quot;, &quot;our&quot;) is the Service this Privacy
-									Policy applies to. This policy explains what information we collect when you use
-									Kyo, why we collect it, who can see it, and what choices you have. By using Kyo,
-									you agree to the practices described here. We do not collect your email address,
+									This Privacy Policy applies to Kyo (&quot;us&quot;, &quot;we&quot;, &quot;our&quot;,
+									or the &quot;Service&quot;). It explains what information Kyo collects when you use
+									it, why it is collected, who can see it, and what choices you have. By using Kyo,
+									you agree to the practices described here. Kyo does not collect your email address,
 									IP address, real name, or any payment information.
 								</p>
 								<Separator className="mt-10" />
 							</section>
 
 							<section id="who-controls-your-data" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">2.</span>Who Controls
 									Your Data
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
-									Kyo is responsible for the data described in this policy. If you have questions or
-									requests about your data, you can reach us through our official Discord support
-									server.
+									Kyo&apos;s developer is only responsible for the data stored directly by Kyo, not
+									for Discord or any third-party service. If you have questions or requests about
+									your data, reach out through our official Discord support server.
 								</p>
 								<Separator className="mt-10" />
 							</section>
 
 							<section id="information-we-collect" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">3.</span>Information We
 									Collect
 								</h2>
@@ -94,7 +103,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="why-we-collect-it" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">4.</span>Why We Collect
 									It
 								</h2>
@@ -121,7 +130,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="visibility-to-other-users" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">5.</span>Visibility to
 									Other Users
 								</h2>
@@ -135,23 +144,22 @@ export default function Privacy() {
 							</section>
 
 							<section id="sharing-with-third-parties" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">6.</span>Sharing With
 									Third Parties
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
-									Kyo operates entirely through Discord&apos;s platform — please review
-									Discord&apos;s own Privacy Policy for how they handle your data. Kyo also relies
-									on select third-party services to provide certain features, such as music
-									playback. Using these features means relevant information, such as your playback
-									requests, may be processed through those third-party services. We do not share
-									your data with any other third party, advertiser, or analytics company.
+									Kyo operates through Discord and connects to third-party services to fulfill your
+									playback requests. Neither Kyo nor its developer owns, controls, or is responsible
+									for Discord or any third-party service, their streams, or how they handle data —
+									please check their own privacy policies. We do not sell your data or share it with
+									advertisers or analytics companies.
 								</p>
 								<Separator className="mt-10" />
 							</section>
 
 							<section id="data-retention" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">7.</span>Data Retention
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
@@ -164,7 +172,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="data-security" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">8.</span>Data Security
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
@@ -176,7 +184,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="childrens-privacy" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">9.</span>Children&apos;s
 									Privacy
 								</h2>
@@ -190,7 +198,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="your-rights-and-choices" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">10.</span>Your Rights and
 									Choices
 								</h2>
@@ -205,14 +213,15 @@ export default function Privacy() {
 									<li>Object to certain uses of your data.</li>
 								</ul>
 								<p className="text-muted-foreground leading-relaxed">
-									To exercise any of these rights, reach out through our Contact and Support page.
-									We may ask you to verify your Discord account before processing the request.
+									To exercise any of these rights, reach out through our official Discord support
+									server linked below. We may ask you to verify your Discord account before
+									processing the request.
 								</p>
 								<Separator className="mt-10" />
 							</section>
 
 							<section id="changes-to-this-policy" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">11.</span>Changes to This
 									Policy
 								</h2>
@@ -225,7 +234,7 @@ export default function Privacy() {
 							</section>
 
 							<section id="contact-us" className="scroll-mt-24 space-y-4">
-								<h2 className="font-[--font-michroma] font-bold text-foreground text-lg sm:text-xl">
+								<h2 className="font-bold text-foreground text-lg sm:text-xl">
 									<span className="mr-2 font-normal text-muted-foreground">12.</span>Contact Us
 								</h2>
 								<p className="text-muted-foreground leading-relaxed">
@@ -237,14 +246,19 @@ export default function Privacy() {
 										asChild
 										className="gradient-bg rounded-full font-semibold hover:opacity-90"
 									>
-										<Link href="/discord" target="_blank" rel="noopener noreferrer">
+										<Link
+											href="/discord"
+											prefetch={false}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
 											Contact Support
 										</Link>
 									</Button>
 								</div>
 							</section>
 						</div>
-					</main>
+					</article>
 				</div>
 			</div>
 		</section>

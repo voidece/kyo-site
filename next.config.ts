@@ -1,23 +1,13 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-	cacheComponents: true,
-	images: {
-		remotePatterns: [
-			{
-				protocol: "https",
-				hostname: "cdn.discordapp.com",
-				port: "",
-				pathname: "/**",
-			},
-			{
-				protocol: "https",
-				hostname: "media.discordapp.com",
-				port: "",
-				pathname: "/**",
-			},
-		],
+	poweredByHeader: false,
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false,
 	},
+	cacheComponents: true,
+	partialPrefetching: true,
 	async headers() {
 		return [
 			{
@@ -27,6 +17,15 @@ const config: NextConfig = {
 					{ key: "X-Content-Type-Options", value: "nosniff" },
 					{ key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
 					{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+				],
+			},
+			{
+				source: "/((?!api|_next|.*\..*).*)",
+				headers: [
+					{
+						key: "Link",
+						value: '<https://kyobot.bond/llms.txt>; rel="alternate"; type="text/plain"',
+					},
 				],
 			},
 		];

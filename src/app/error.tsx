@@ -1,16 +1,11 @@
 "use client";
 
+import type { ErrorInfo } from "next/error";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
-export default function ErrorPage({
-	error,
-	reset,
-}: {
-	error: Error & { digest?: string };
-	reset: () => void;
-}) {
+export default function ErrorPage({ error, retry }: ErrorInfo) {
 	useEffect(() => {
 		console.error(error);
 	}, [error]);
@@ -24,7 +19,7 @@ export default function ErrorPage({
 				</p>
 				<div className="mt-8 flex items-center justify-center gap-4">
 					<Button
-						onClick={reset}
+						onClick={() => retry()}
 						className="gradient-bg rounded-full px-8 font-semibold hover:opacity-90"
 					>
 						Try again

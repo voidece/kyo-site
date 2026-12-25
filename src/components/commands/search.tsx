@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { LuCircleAlert, LuSearch } from "react-icons/lu";
 import { CommandList } from "@/components/commands/list";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import type { Command } from "@/types";
 
 export function CommandSearch({ commands }: { commands: Command[] | null }) {
 	const [search, setSearch] = useState("");
+	const deferredSearch = useDeferredValue(search);
 	const [activeTab, setActiveTab] = useState("all");
 
 	const categories = useMemo(() => {
@@ -19,7 +20,7 @@ export function CommandSearch({ commands }: { commands: Command[] | null }) {
 	const filtered = useMemo(() => {
 		const list = commands ?? [];
 		const base = list.filter((c) => activeTab === "all" || c.category === activeTab);
-		const q = search.trim().toLowerCase();
+		const q = deferredSearch.trim().toLowerCase();
 
 		if (!q) return base;
 
@@ -46,7 +47,7 @@ export function CommandSearch({ commands }: { commands: Command[] | null }) {
 			.filter(({ item }) => item > 0)
 			.sort((a, b) => b.item - a.item)
 			.map(({ cmd }) => cmd);
-	}, [search, activeTab, commands]);
+	}, [deferredSearch, activeTab, commands]);
 
 	if (commands === null) {
 		return (
@@ -68,6 +69,7 @@ export function CommandSearch({ commands }: { commands: Command[] | null }) {
 							<Input
 								type="text"
 								placeholder="Search commands..."
+								aria-label="Search commands"
 								value={search}
 								onChange={(e) => setSearch(e.target.value)}
 								className="h-12 w-full rounded-full border-border/70 bg-background/40 py-3 pr-4 pl-12 text-sm focus:ring-1 focus:ring-ring/30 focus-visible:ring-1 focus-visible:ring-ring/30 sm:h-11 sm:text-base"

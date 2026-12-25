@@ -2,43 +2,35 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://kyobot.bond";
 
-const LAST_MODIFIED = {
-	HOME: new Date("2026-09-25"),
-	COMMANDS: new Date("2026-09-25"),
-	STATUS: new Date("2026-09-25"),
-	PRIVACY: new Date("2026-09-25"),
-	TERMS: new Date("2026-09-25"),
-} as const;
-
 export default function sitemap(): MetadataRoute.Sitemap {
 	return [
 		{
 			url: BASE_URL,
-			lastModified: LAST_MODIFIED.HOME,
+			lastModified: new Date("2026-09-25"),
 			changeFrequency: "weekly",
 			priority: 1,
 		},
 		{
 			url: `${BASE_URL}/commands`,
-			lastModified: LAST_MODIFIED.COMMANDS,
+			lastModified: new Date("2026-09-25"),
 			changeFrequency: "weekly",
 			priority: 0.8,
 		},
 		{
 			url: `${BASE_URL}/status`,
-			lastModified: LAST_MODIFIED.STATUS,
+			lastModified: new Date("2026-12-25"),
 			changeFrequency: "daily",
 			priority: 0.7,
 		},
 		{
 			url: `${BASE_URL}/privacy`,
-			lastModified: LAST_MODIFIED.PRIVACY,
+			lastModified: new Date("2026-12-25"),
 			changeFrequency: "monthly",
 			priority: 0.5,
 		},
 		{
 			url: `${BASE_URL}/terms`,
-			lastModified: LAST_MODIFIED.TERMS,
+			lastModified: new Date("2026-12-25"),
 			changeFrequency: "monthly",
 			priority: 0.5,
 		},
